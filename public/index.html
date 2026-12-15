@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Новый год: восстановление праздника</title>
+  <link rel="stylesheet" href="/css/audience.css" />
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- подключение -->
+    <section id="screen-join" class="screen">
+      <div class="logo">🎄</div>
+      <h1>Новый год:<br />восстановление праздника</h1>
+      <p class="muted">Помоги залу спасти праздник!</p>
+      <input id="name-input" type="text" maxlength="24" placeholder="Как тебя зовут?" autocomplete="off" />
+      <button id="join-btn" class="big-btn">Подключиться 🎉</button>
+    </section>
+
+    <!-- ожидание -->
+    <section id="screen-wait" class="screen hidden">
+      <div class="logo">⏳</div>
+      <h2 id="wait-title">Светло! Ждём ведущего…</h2>
+      <p class="muted" id="wait-players"></p>
+    </section>
+
+    <!-- завязка этапа -->
+    <section id="screen-intro" class="screen hidden">
+      <div class="stage-chip" id="intro-chip"></div>
+      <h2 id="intro-title"></h2>
+      <p id="intro-text" class="story"></p>
+      <p class="muted">Ведущий готовит мини-игру…</p>
+    </section>
+
+    <!-- мини-игра -->
+    <section id="screen-minigame" class="screen hidden">
+      <h2 id="mg-title"></h2>
+      <p id="mg-desc" class="muted"></p>
+
+      <div id="mg-area">
+        <!-- тап-игра -->
+        <div id="mg-tap" class="hidden">
+          <button id="tap-btn" class="tap-btn">Тап! 🎁</button>
+        </div>
+        <!-- викторина / пропускной режим -->
+        <div id="mg-choice" class="hidden">
+          <div id="mg-item" class="item-card">…</div>
+          <div class="choice-row">
+            <button id="choice-yes" class="big-btn green"></button>
+            <button id="choice-no" class="big-btn red"></button>
+          </div>
+        </div>
+        <!-- ритм -->
+        <div id="mg-rhythm" class="hidden">
+          <div class="beat-ring"><div class="beat-core">🎵</div></div>
+          <button id="rhythm-btn" class="tap-btn">Тап в такт!</button>
+        </div>
+      </div>
+
+      <div class="progress"><div id="mg-bar"></div></div>
+      <div class="progress-label">
+        <span id="mg-progress">0 / 0</span>
+        <span id="mg-timer"></span>
+      </div>
+    </section>
+
+    <!-- голосование -->
+    <section id="screen-voting" class="screen hidden">
+      <h2 id="vote-title"></h2>
+      <div id="vote-options"></div>
+      <p id="vote-status" class="muted"></p>
+    </section>
+
+    <!-- результат -->
+    <section id="screen-reveal" class="screen hidden">
+      <div class="logo">🎉</div>
+      <h2>Победил выбор зала!</h2>
+      <div id="reveal-winner" class="winner"></div>
+      <p class="muted">Смотри большой экран — праздник меняется!</p>
+    </section>
+
+    <!-- зарядка -->
+    <section id="screen-charge" class="screen hidden">
+      <h2>⚡ Заряжаем Новый год!</h2>
+      <p class="muted">Тапай как можно быстрее — все вместе доводим до 100 %!</p>
+      <button id="charge-btn" class="tap-btn huge">Тап! ⚡</button>
+      <div class="progress gold"><div id="charge-bar"></div></div>
+      <div class="progress-label">
+        <span id="charge-value">0%</span>
+        <span id="charge-count"></span>
+      </div>
+    </section>
+
+    <!-- финал -->
+    <section id="screen-finale" class="screen hidden">
+      <div class="logo">🎆</div>
+      <h1 class="finale-h1">С Новым годом!</h1>
+      <p class="story">Комната восстановлена — всей командой! 🥂</p>
+      <div class="confetti-row">🎊 🎉 🎄 🥂 🎁 ❄️ 🎊 🎉 🎄 🥂 🎁 ❄️</div>
+    </section>
+  </div>
+
+  <script src="/js/audience.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новый год: восстановление праздника — экран ведущего</title>
+  <link rel="stylesheet" href="/css/host.css" />
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js" } }
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="vignette"></div>
+
+  <div id="hud">
+    <header id="topbar">
+      <div class="brand-mark">
+        <span class="brand-cube">РШТ</span>
+        <span class="brand-copy">INTERACTIVE<br />NEW YEAR DIORAMA</span>
+      </div>
+      <div id="scene-heading">
+        <span class="eyebrow">НОВЫЙ ГОД</span>
+        <h1>ВОССТАНОВЛЕНИЕ ПРАЗДНИКА</h1>
+        <p>ИСТОРИЯ, КОТОРУЮ СОБИРАЕТ ВЕСЬ ЗАЛ</p>
+      </div>
+      <div class="status-group">
+        <div id="stage-badge">ЛОББИ</div>
+        <div id="players-chip"><span class="live-dot"></span>В ЗАЛЕ · 0</div>
+      </div>
+    </header>
+
+    <div id="stage-progress" aria-label="Прогресс праздника">
+      <div class="stage-step" data-step="0"><span>01</span><i></i><small>ЁЛКА</small></div>
+      <div class="stage-step" data-step="1"><span>02</span><i></i><small>СТОЛ</small></div>
+      <div class="stage-step" data-step="2"><span>03</span><i></i><small>ГОСТИ</small></div>
+      <div class="stage-step" data-step="3"><span>04</span><i></i><small>ВЕСЕЛЬЕ</small></div>
+      <div class="stage-step" data-step="4"><span>05</span><i></i><small>САЛЮТ</small></div>
+    </div>
+
+    <div id="panel" class="panel" data-phase="lobby"></div>
+
+    <footer id="screen-footer">
+      <span>HOLIDAY ARCHIVE · ЗАЛ РШТ</span>
+      <span>LIVE / LOCAL NETWORK</span>
+    </footer>
+  </div>
+
+  <div id="finale-overlay" class="hidden">
+    <div id="finale-card">
+      <span class="eyebrow">АРХИВ ВОССТАНОВЛЕН · 100%</span>
+      <div class="finale-title">С Новым<br />годом!</div>
+      <div class="finale-rule"></div>
+      <div class="finale-sub">Этот праздник собрал весь зал</div>
+      <ul id="finale-list"></ul>
+      <button class="btn btn-gold" data-action="restart">Собрать новую историю</button>
+    </div>
+  </div>
+
+  <script type="module" src="/js/host.js"></script>
+</body>
+</html>

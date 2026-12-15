@@ -1,0 +1,15 @@
+{
+  "name": "new-year-party-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "«Новый год: восстановление праздника» — коллективная интерактивная новогодняя игра для корпоратива",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1",
+    "three": "^0.160.1"
+  }
+}
